@@ -18,7 +18,7 @@ This is a synthetic student prototype for the Machine Learning & AI domain of th
 
 Open **While help arrives** on the dashboard. Start with Person A's fire report, then tap **Exit blocked by smoke**. The caller checklist switches to the blocked-exit branch, priority rises from high to critical, and the operations panel flags a new update. Mark a step done, acknowledge the update, or reset the scenario. Tap **Electrical sparks or blast** to see the electrical-hazard branch. Only listed scenarios are accepted; the app does not generate improvised emergency advice.
 
-The optional keyword box accepts a few English or Vietnamese words and suggests one listed scenario. For example, `nổ điện` suggests **Electrical sparks or blast**. The user must press **Confirm** before the incident changes. Negated or multi-hazard wording produces no automatic selection; the user can tap **I am not sure what changed** for human review. This is a deliberately limited hint system, not understanding of free-form emergency reports.
+The optional keyword box accepts a few English or Vietnamese words and suggests one listed scenario. For example, `electrical sparks` suggests **Electrical sparks or blast**. The user must press **Confirm** before the incident changes. Negated or multi-hazard wording produces no automatic selection; the user can tap **I am not sure what changed** for human review. This is a deliberately limited hint system, not understanding of free-form emergency reports.
 
 The checklist is adapted from [FEMA Ready.gov fire guidance](https://www.ready.gov/sites/default/files/2025-04/step_fires_instructor-guide.pdf), [American Red Cross check–call–care guidance](https://www.redcross.org/take-a-class/resources/articles/the-three-cs-of-first-aid-check-call-care), and [Red Cross electrical-hazard advice](https://www.redcross.org/local/florida/south-florida/about-us/news-and-events/news/fire-prevention-week-20-ways-help-you-prevent-home-fire-south-fl.html). These are general references. In a real emergency, call the local emergency number and follow the dispatcher and responders.
 
@@ -37,7 +37,7 @@ Open <http://127.0.0.1:5000>. No API key or hardware is needed. The app keeps re
 
 ## English narrated demo
 
-The [English voiceover video](demo_video/Little_Boyz_ReliefFlow_English_Demo.mp4) is a 102-second walkthrough using screenshots of the working prototype. The narration explains the fictional planning comparison, one-tap electrical update, keyword confirmation, and connectivity limits. Its source frames and build scripts are in `demo_video/`.
+The [English narrated interaction demo](demo_video/Little_Boyz_ReliefFlow_Interaction_Demo.mp4) shows actual navigation, human review, a one-tap electrical update, and keyword confirmation in the working prototype. Its source frames and build scripts are in `demo_video/`.
 
 ## Verify
 

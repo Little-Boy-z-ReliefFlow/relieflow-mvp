@@ -53,7 +53,7 @@ Python, Flask, scikit-learn, TF-IDF, logistic regression, cosine similarity, HTM
 
 0:45 — Compare optimized and arrival-order results: 2 versus 1 high-priority cases served in this fictional cycle; explain the increased travel-time tradeoff.
 
-1:02 — Open While help arrives. Tap Electrical sparks or blast. Show the new checklist, critical priority and operations alert. Type “nổ điện” to show a keyword hint that still needs confirmation.
+1:02 — Open While help arrives. Tap Electrical sparks or blast. Show the new checklist, critical priority and operations alert. Type “electrical sparks” to show a keyword hint that still needs confirmation.
 
 1:20 — Close with the limitations: synthetic data, no automatic real dispatch or emergency call, local responder validation needed.
 

@@ -68,7 +68,7 @@ class ReliefFlowTests(unittest.TestCase):
         self.assertEqual(self.client.post("/api/incident/step", json={"step": "leave", "done": True}).status_code, 400)
 
     def test_keyword_hint_requires_confirmation_and_handles_ambiguity(self):
-        hint = self.client.post("/api/incident/suggest", json={"text": "nổ điện"}).get_json()["suggestion"]
+        hint = self.client.post("/api/incident/suggest", json={"text": "electrical sparks"}).get_json()["suggestion"]
         self.assertEqual(hint["scene"], "electrical_hazard")
         self.assertEqual(self.client.get("/api/state").get_json()["incident"]["scene"], "initial")
         negated = self.client.post("/api/incident/suggest", json={"text": "no smoke"}).get_json()["suggestion"]
