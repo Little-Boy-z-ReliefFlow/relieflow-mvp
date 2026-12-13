@@ -34,7 +34,7 @@ for number, scene in enumerate(SCENES, 1):
     seconds = duration(audio) + 0.55
     clip = OUT / f"{number:02d}-{scene}.mp4"
     if recorded.exists():
-        trim = 3.5 if scene == "keyword" else 0.0
+        trim = {"keyword": 3.5, "electrical": 2.5, "limits": 2.5}.get(scene, 0.0)
         speed = seconds / (duration(recorded) - trim)
         source = ["-ss", str(trim), "-i", str(recorded)]
         video_filter = f"[0:v]setpts={speed:.8f}*PTS,scale=1920:-2:flags=lanczos,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0x132721,fps=25[v];[1:a]apad[a]"
