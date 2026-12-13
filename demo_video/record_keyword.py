@@ -16,7 +16,7 @@ with sync_playwright() as playwright:
         record_video_size={"width": 1521, "height": 633},
     )
     page = context.new_page()
-    page.goto("http://127.0.0.1:5000/", wait_until="networkidle")
+    page.goto("http://127.0.0.1:5003/", wait_until="networkidle")
     page.locator("#reset-incident").click()
     page.locator("#incident-keywords").scroll_into_view_if_needed()
     page.wait_for_timeout(500)

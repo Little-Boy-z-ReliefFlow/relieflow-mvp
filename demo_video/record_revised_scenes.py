@@ -5,7 +5,7 @@ from playwright.sync_api import expect, sync_playwright
 
 HERE = Path(__file__).resolve().parent
 CAPTURE = HERE / "capture"
-URL = "http://127.0.0.1:5000/"
+URL = "http://127.0.0.1:5003/"
 
 
 def record(playwright, scene, expected_frames, actions):
