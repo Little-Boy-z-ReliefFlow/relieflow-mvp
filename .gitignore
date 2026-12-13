@@ -4,3 +4,4 @@ __pycache__/
 output/
 demo_video/capture/keyword/*.jpg
 vercel_deploy/
+tmp/
