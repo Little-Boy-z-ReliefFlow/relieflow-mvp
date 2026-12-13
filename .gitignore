@@ -2,6 +2,5 @@ __pycache__/
 *.pyc
 .venv/
 output/
-demo_video/capture/keyword/*.jpg
 vercel_deploy/
 tmp/

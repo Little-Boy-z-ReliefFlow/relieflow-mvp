@@ -2,7 +2,7 @@
 
 **Explainable relief triage, dispatch planning and caller support while help arrives, built entirely in software.**
 
-This is a synthetic student prototype for the Machine Learning & AI domain of the Global AI and Robotics Hackathon 2026. It does not receive real emergency requests or send real dispatches.
+This is a synthetic student prototype. It does not receive real emergency requests or send real dispatches.
 
 ## What the demo shows
 
@@ -34,10 +34,6 @@ python app.py
 ```
 
 Open <http://127.0.0.1:5000> or the [live demo](https://little-boyz-reliefflow.vercel.app/). No API key or hardware is needed. Fictional changes are kept in a signed browser cookie, so they survive a reload and remain separate for each browser. Clearing site cookies resets the demo.
-
-## English narrated demo
-
-The [English narrated interaction demo](demo_video/Little_Boyz_ReliefFlow_Interaction_Demo.mp4) shows actual navigation, human review, a one-tap electrical update, and keyword confirmation in the working prototype. Its source frames and build scripts are in `demo_video/`.
 
 ## Verify
 

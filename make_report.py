@@ -43,7 +43,7 @@ styles.add(ParagraphStyle(name="CellWhiteRF", fontName="Helvetica-Bold", fontSiz
 P = lambda text, style="BodyRF": Paragraph(text, styles[style])
 story = []
 
-story += [Spacer(1, 27*mm), P("GLOBAL AI &amp; ROBOTICS HACKATHON 2026  /  MACHINE LEARNING &amp; AI", "KickerRF"),
+story += [Spacer(1, 27*mm), P("HACKATHON SUBMISSION  /  SOFTWARE PROTOTYPE", "KickerRF"),
           P("Little Boy'z ReliefFlow", "CoverTitleRF"),
           P("From fragmented reports to a human-reviewed relief plan and safer waiting guidance.", "DeckRF"),
           HRFlowable(width="100%", thickness=1.5, color=GREEN), Spacer(1, 12*mm)]
@@ -111,7 +111,7 @@ story += [P("03  /  PRACTICAL DELIVERY", "KickerRF"), P("A credible path to use"
           P("Reproduce the demonstration", "SubRF"),
           P("Install Python dependencies from <b>requirements.txt</b>, run <b>python app.py</b>, then open <b>http://127.0.0.1:5000</b>. The live demo and GitHub source are linked on Devpost. Run <b>python -m unittest -v test_app</b> and <b>python benchmark.py</b> for verification. Clearing browser site cookies restores the fictional scenario."),
           Spacer(1, 12*mm), HRFlowable(width="100%", thickness=.8, color=LIGHT), Spacer(1, 4*mm),
-          P("Challenge source: Global AI and Robotics Hackathon 2026, Devpost — https://aimlhacktathon2026.devpost.com/ and https://aimlhacktathon2026.devpost.com/rules", "SmallRF"),
+          P("Challenge source: Devpost — https://aimlhacktathon2026.devpost.com/ and https://aimlhacktathon2026.devpost.com/rules", "SmallRF"),
           P("Little Boy'z ReliefFlow / Solution Report / 13 December 2026", "SmallRF"), PageBreak()]
 
 story += [P("04  /  WHILE HELP ARRIVES", "KickerRF"), P("A safe bridge between call and arrival", "HeadRF"),

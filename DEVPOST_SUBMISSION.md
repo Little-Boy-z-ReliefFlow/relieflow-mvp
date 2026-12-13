@@ -1,7 +1,5 @@
 # Devpost project content — Little Boy'z ReliefFlow
 
-**Domain / category:** Machine Learning & AI
-
 **Project title:** Little Boy'z ReliefFlow
 
 **Elevator pitch:** Explainable relief dispatch, with one-tap updates and source-backed steps while help arrives.
