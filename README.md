@@ -35,6 +35,10 @@ python app.py
 
 Open <http://127.0.0.1:5000>. No API key or hardware is needed. The app keeps reports in memory; restarting resets the demo.
 
+## English narrated demo
+
+The [English voiceover video](demo_video/Little_Boyz_ReliefFlow_English_Demo.mp4) is a 102-second walkthrough using screenshots of the working prototype. The narration explains the fictional planning comparison, one-tap electrical update, keyword confirmation, and connectivity limits. Its source frames and build scripts are in `demo_video/`.
+
 ## Verify
 
 ```powershell
@@ -66,5 +70,5 @@ With the bundled scenario, both plans assign three teams. The optimized plan rea
 - `templates/index.html`, `static/`: interactive dashboard.
 - `test_app.py`: behavioral tests for the planning, duplicates, closure and review flows.
 - `benchmark.py`: transparent small synthetic classifier check.
-- `output/pdf/Little_Boyz_ReliefFlow_Solution_Report.pdf`: submission-ready report.
+- [`docs/Little_Boyz_ReliefFlow_Solution_Report.pdf`](docs/Little_Boyz_ReliefFlow_Solution_Report.pdf): submission-ready report.
 - `DEVPOST_SUBMISSION.md`: copy-ready project fields and demo script.
