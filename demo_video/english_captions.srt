@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:04,600
+Little Boy'z ReliefFlow turns relief reports into a reviewable response plan.
+
+2
+00:00:04,600 --> 00:00:09,200
+Fictional cases. Human approval stays in control.
+
+3
+00:00:09,200 --> 00:00:15,500
+Incoming reports are classified and flagged for human review.
+
+4
+00:00:15,500 --> 00:00:22,200
+The operator verifies that a suspected duplicate is a separate request.
+
+5
+00:00:22,200 --> 00:00:28,200
+The plan compares urgent needs, available teams, and open routes.
+
+6
+00:00:28,200 --> 00:00:34,300
+A road change updates the plan. No team is dispatched automatically.
+
+7
+00:00:34,300 --> 00:00:41,000
+Person A reports a fire. Electrical sparks appear while help is on the way.
+
+8
+00:00:41,000 --> 00:00:50,200
+One tap updates the safety checklist and alerts the operations desk.
+
+9
+00:00:50,200 --> 00:00:56,000
+A few typed words suggest the electrical hazard.
+
+10
+00:00:56,000 --> 00:01:01,100
+The caller confirms before the update is sent.
+
+11
+00:01:01,100 --> 00:01:07,000
+Unclear information goes to a person for review.
+
+12
+00:01:07,000 --> 00:01:13,520
+This is a simulation. Real emergencies require local emergency services.
