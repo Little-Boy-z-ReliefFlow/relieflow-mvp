@@ -7,9 +7,11 @@ No dispatch is sent to a real emergency service.
 from __future__ import annotations
 
 from itertools import product
+from copy import deepcopy
 import math
+import os
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, has_request_context, jsonify, render_template, request, session
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics.pairwise import cosine_similarity
@@ -18,6 +20,9 @@ from sklearn.pipeline import make_pipeline
 import bridge
 
 app = Flask(__name__)
+# This prototype stores only fictional demo changes in a signed browser cookie.
+# A stable key lets independent Vercel functions read the same cookie.
+app.secret_key = os.environ.get("RELIEFFLOW_SESSION_SECRET", "reliefflow-fictional-demo-v1")
 
 CATEGORIES = {
     "medical": "Medical",
@@ -145,6 +150,26 @@ reports = [
 ]
 
 
+def current_reports() -> list[dict]:
+    if not has_request_context():
+        return reports
+    items = deepcopy(reports)
+    reviews = session.get("reviews", {})
+    for item in items:
+        item.update(reviews.get(item["id"], {}))
+    return items + session.get("added_reports", [])
+
+
+def current_closed_roads() -> set[tuple[str, str]]:
+    if has_request_context() and "closed_roads" in session:
+        return {tuple(edge) for edge in session["closed_roads"]}
+    return closed_roads
+
+
+def current_incident() -> dict:
+    return session.get("incident", bridge.fresh_incident())
+
+
 def analyze_report(report: dict) -> dict:
     probs = model.predict_proba([report["text"]])[0]
     labels = model.classes_
@@ -161,7 +186,7 @@ def analyze_report(report: dict) -> dict:
 
 
 def annotated_reports() -> list[dict]:
-    result = [analyze_report(report) for report in reports]
+    result = [analyze_report(report) for report in current_reports()]
     vectors = model.named_steps["tfidfvectorizer"].transform([r["text"] for r in result])
     sim = cosine_similarity(vectors)
     for i, item in enumerate(result):
@@ -177,6 +202,7 @@ def edge_weight(a: str, b: str) -> float:
 
 
 def route(start: str, end: str) -> tuple[float, list[str]]:
+    roads_closed = current_closed_roads()
     unvisited = set(SECTORS)
     dist = {node: math.inf for node in SECTORS}
     previous = {}
@@ -187,7 +213,7 @@ def route(start: str, end: str) -> tuple[float, list[str]]:
             break
         unvisited.remove(current)
         for a, b in ROADS:
-            if tuple(sorted((a, b))) in closed_roads:
+            if tuple(sorted((a, b))) in roads_closed:
                 continue
             neighbor = b if a == current else a if b == current else None
             if neighbor in unvisited:
@@ -256,8 +282,8 @@ def index():
 @app.get("/api/state")
 def state():
     return jsonify({"reports": annotated_reports(), "teams": TEAMS, "sectors": SECTORS,
-                    "roads": [{"a": a, "b": b, "closed": tuple(sorted((a, b))) in closed_roads}
-                              for a, b in ROADS], "plan": plan(), "incident": bridge.incident_view(),
+                    "roads": [{"a": a, "b": b, "closed": tuple(sorted((a, b))) in current_closed_roads()}
+                              for a, b in ROADS], "plan": plan(), "incident": bridge.incident_view(current_incident()),
                     "synthetic": True})
 
 
@@ -265,7 +291,10 @@ def state():
 def update_incident():
     data = request.get_json(silent=True) or {}
     try:
-        return jsonify({"incident": bridge.set_scene(data.get("scene"))})
+        current = current_incident()
+        result = bridge.set_scene(data.get("scene"), current)
+        session["incident"] = current
+        return jsonify({"incident": result})
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
 
@@ -285,19 +314,26 @@ def update_incident_step():
     if not isinstance(data.get("done"), bool):
         return jsonify({"error": "done must be true or false."}), 400
     try:
-        return jsonify({"incident": bridge.complete_step(data.get("step"), data["done"])})
+        current = current_incident()
+        result = bridge.complete_step(data.get("step"), data["done"], current)
+        session["incident"] = current
+        return jsonify({"incident": result})
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400
 
 
 @app.post("/api/incident/acknowledge")
 def acknowledge_incident():
-    return jsonify({"incident": bridge.acknowledge()})
+    current = current_incident()
+    result = bridge.acknowledge(current)
+    session["incident"] = current
+    return jsonify({"incident": result})
 
 
 @app.post("/api/incident/reset")
 def reset_incident():
-    return jsonify({"incident": bridge.reset()})
+    session.pop("incident", None)
+    return jsonify({"incident": bridge.incident_view(current_incident())})
 
 
 @app.post("/api/reports")
@@ -311,9 +347,13 @@ def add_report():
         return jsonify({"error": "People must be a whole number."}), 400
     if len(text) < 12 or len(text) > 500 or sector not in SECTORS or not 1 <= people <= 100:
         return jsonify({"error": "Enter a report of 12–500 characters, a sector and 1–100 people."}), 400
-    report = {"id": f"R{max(int(item['id'][1:]) for item in reports) + 1:02}", "text": text, "sector": sector,
-              "people": people, "created": len(reports)}
-    reports.append(report)
+    items = current_reports()
+    added = session.get("added_reports", [])
+    if len(added) >= 5:
+        return jsonify({"error": "This demo session allows up to five new reports."}), 400
+    report = {"id": f"R{max(int(item['id'][1:]) for item in items) + 1:02}", "text": text, "sector": sector,
+              "people": people, "created": len(items)}
+    session["added_reports"] = added + [report]
     return jsonify({"report": analyze_report(report)}), 201
 
 
@@ -323,17 +363,19 @@ def toggle_road():
     edge = tuple(sorted((data.get("a"), data.get("b"))))
     if edge not in {tuple(sorted(item)) for item in ROADS}:
         return jsonify({"error": "Unknown road."}), 400
-    if edge in closed_roads:
-        closed_roads.remove(edge)
+    updated = current_closed_roads()
+    if edge in updated:
+        updated.remove(edge)
     else:
-        closed_roads.add(edge)
-    return jsonify({"closed": edge in closed_roads})
+        updated.add(edge)
+    session["closed_roads"] = [list(item) for item in sorted(updated)]
+    return jsonify({"closed": edge in updated})
 
 
 @app.post("/api/reports/<report_id>/review")
 def review_report(report_id):
     data = request.get_json(silent=True) or {}
-    report = next((item for item in reports if item["id"] == report_id), None)
+    report = next((item for item in current_reports() if item["id"] == report_id), None)
     if not report:
         return jsonify({"error": "Unknown report."}), 404
     category = data.get("category")
@@ -342,6 +384,13 @@ def review_report(report_id):
     report["category_override"] = category
     report["approved"] = True
     report["confirmed_unique"] = bool(data.get("confirmed_unique"))
+    if report_id in {item["id"] for item in reports}:
+        reviews = session.get("reviews", {})
+        reviews[report_id] = {key: report[key] for key in ("category_override", "approved", "confirmed_unique")}
+        session["reviews"] = reviews
+    else:
+        session["added_reports"] = [report if item["id"] == report_id else item
+                                    for item in session.get("added_reports", [])]
     return jsonify({"report": analyze_report(report)})
 
 

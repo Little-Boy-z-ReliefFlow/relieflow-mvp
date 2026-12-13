@@ -39,8 +39,8 @@ Python, Flask, scikit-learn, TF-IDF, logistic regression, cosine similarity, HTM
 ## Links / uploads
 
 - **Solution Report:** `output/pdf/Little_Boyz_ReliefFlow_Solution_Report.pdf`
-- **Source code:** this project folder. Publish a GitHub repository or upload the project ZIP if the submission form requires a public link.
-- **Demo:** run locally using the README. Do not claim a public demo URL unless it has been deployed and checked.
+- **Source code:** https://github.com/Little-Boy-z-ReliefFlow/relieflow-mvp
+- **Live demo:** https://little-boyz-reliefflow.vercel.app/
 - **Images:** use a screenshot of the dashboard and the before/after comparison after visual verification.
 
 ## Suggested 90-second demo narration

@@ -33,7 +33,7 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open <http://127.0.0.1:5000>. No API key or hardware is needed. The app keeps reports in memory; restarting resets the demo.
+Open <http://127.0.0.1:5000> or the [live demo](https://little-boyz-reliefflow.vercel.app/). No API key or hardware is needed. Fictional changes are kept in a signed browser cookie, so they survive a reload and remain separate for each browser. Clearing site cookies resets the demo.
 
 ## English narrated demo
 
@@ -59,7 +59,7 @@ With the bundled scenario, both plans assign three teams. The optimized plan rea
 - Duplicates are candidate matches, never claims of fraud. A reviewer can override them.
 - Road travel weights are illustrative, based on fictional sector coordinates. Production would use verified, current road data and operator confirmation.
 - This single-cycle optimizer assigns at most one request per team. A deployed system needs multi-stop routing, shifts, inventory, accessibility and fairness testing.
-- Reports are held in memory with no login. Do not enter personal or real emergency data.
+- The demo uses a signed browser cookie and has no login or shared operations database. Do not enter personal or real emergency data. Browser changes are limited to five new reports per session.
 - Waiting checklists cover only the demonstrated fire branches. They do not assess a real scene, personalize medical advice, confirm that help is on its way or estimate arrival time.
 - Keyword matching is intentionally conservative: negations, multiple hazards and unmatched descriptions are not automatically turned into a status update. The user must confirm a hint or choose an explicit button.
 

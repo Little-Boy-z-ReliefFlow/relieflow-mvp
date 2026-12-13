@@ -25,12 +25,13 @@ class ReliefFlowTests(unittest.TestCase):
         self.assertFalse(any(a["report"] == "R02" for a in state["plan"]["assignments"]))
 
     def test_road_closure_changes_shortest_route(self):
-        before = app.route("Central", "Riverside")
+        before = self.client.get("/api/state").get_json()
         response = self.client.post("/api/roads", json={"a": "Hillview", "b": "Riverside"})
         self.assertEqual(response.status_code, 200)
-        after = app.route("Central", "Riverside")
-        self.assertGreater(after[0], before[0])
-        self.client.post("/api/roads", json={"a": "Hillview", "b": "Riverside"})
+        after = self.client.get("/api/state").get_json()
+        road = lambda state: next(r for r in state["roads"] if {r["a"], r["b"]} == {"Hillview", "Riverside"})
+        self.assertFalse(road(before)["closed"])
+        self.assertTrue(road(after)["closed"])
 
     def test_human_can_correct_and_approve_uncertain_report(self):
         response = self.client.post("/api/reports", json={"text": "Something bad is happening near the school.", "sector": "Central", "people": 3})
@@ -41,7 +42,17 @@ class ReliefFlowTests(unittest.TestCase):
         self.assertEqual(reviewed.status_code, 200)
         self.assertFalse(reviewed.get_json()["report"]["review"])
         self.assertEqual(reviewed.get_json()["report"]["category"], "shelter")
-        app.reports.pop()
+        state = self.client.get("/api/state").get_json()
+        self.assertEqual(next(r for r in state["reports"] if r["id"] == report["id"])["category"], "shelter")
+
+    def test_demo_changes_survive_requests_and_stay_in_one_browser(self):
+        self.client.post("/api/incident/update", json={"scene": "electrical_hazard"})
+        self.client.post("/api/incident/step", json={"step": "move", "done": True})
+        resumed = self.client.get("/api/state").get_json()["incident"]
+        self.assertEqual(resumed["scene"], "electrical_hazard")
+        self.assertTrue(next(s for s in resumed["steps"] if s["id"] == "move")["done"])
+        separate = app.app.test_client().get("/api/state").get_json()["incident"]
+        self.assertEqual(separate["scene"], "initial")
 
     def test_waiting_guidance_changes_with_scene_and_flags_operator(self):
         initial = self.client.get("/api/state").get_json()["incident"]

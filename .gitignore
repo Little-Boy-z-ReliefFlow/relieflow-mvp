@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 output/
 demo_video/capture/keyword/*.jpg
+vercel_deploy/

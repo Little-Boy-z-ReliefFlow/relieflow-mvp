@@ -141,16 +141,17 @@ def fresh_incident():
 incident = fresh_incident()
 
 
-def incident_view():
-    scene = SCENES[incident["scene"]]
+def incident_view(current=None):
+    current = incident if current is None else current
+    scene = SCENES[current["scene"]]
     return {
-        **deepcopy(incident),
+        **deepcopy(current),
         "priority": scene["priority"],
         "headline": scene["headline"],
         "description": scene["description"],
         "steps": [
             {"id": step_id, "text": label, "source": source,
-             "done": step_id in incident["completed"]}
+            "done": step_id in current["completed"]}
             for step_id, label, source in scene["steps"]
         ],
         "update_options": UPDATE_OPTIONS,
@@ -158,35 +159,41 @@ def incident_view():
     }
 
 
-def set_scene(scene):
+def set_scene(scene, current=None):
+    current = incident if current is None else current
     if scene not in UPDATE_OPTIONS:
         raise ValueError("Choose a listed scenario update.")
-    incident["scene"] = scene
-    incident["completed"] = []
-    incident["needs_operator_review"] = True
-    incident["events"].append({"index": len(incident["events"]) + 1,
+    current["scene"] = scene
+    current["completed"] = []
+    current["needs_operator_review"] = True
+    next_index = current["events"][-1]["index"] + 1
+    current["events"].append({"index": next_index,
                                "label": UPDATE_OPTIONS[scene], "scene": scene})
-    return incident_view()
+    current["events"] = current["events"][-12:]
+    return incident_view(current)
 
 
-def complete_step(step_id, done):
-    if step_id not in {item[0] for item in SCENES[incident["scene"]]["steps"]}:
+def complete_step(step_id, done, current=None):
+    current = incident if current is None else current
+    if step_id not in {item[0] for item in SCENES[current["scene"]]["steps"]}:
         raise ValueError("Unknown checklist step for the current scene.")
-    completed = set(incident["completed"])
+    completed = set(current["completed"])
     if done:
         completed.add(step_id)
     else:
         completed.discard(step_id)
-    incident["completed"] = sorted(completed)
-    return incident_view()
+    current["completed"] = sorted(completed)
+    return incident_view(current)
 
 
-def acknowledge():
-    incident["needs_operator_review"] = False
-    return incident_view()
+def acknowledge(current=None):
+    current = incident if current is None else current
+    current["needs_operator_review"] = False
+    return incident_view(current)
 
 
-def reset():
-    incident.clear()
-    incident.update(fresh_incident())
-    return incident_view()
+def reset(current=None):
+    current = incident if current is None else current
+    current.clear()
+    current.update(fresh_incident())
+    return incident_view(current)
