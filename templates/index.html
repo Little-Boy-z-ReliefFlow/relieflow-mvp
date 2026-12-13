@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Little Boy'z ReliefFlow — Explainable relief dispatch</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/review.css">
+  <link rel="stylesheet" href="/static/bridge.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">✳</span><span>Little Boy'z<br><span class="brand-light">ReliefFlow</span><small>RESPONSE DESK</small></span></div>
+      <div class="sidebar-rule"></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-item" href="#reports"><span>≡</span> Incoming reports <em id="nav-count">0</em></a>
+        <a class="nav-item" href="#dispatch"><span>↗</span> Dispatch plan</a>
+        <a class="nav-item" href="#waiting"><span>✚</span> While help arrives <em id="incident-alert-count">0</em></a>
+        <a class="nav-item" href="#method"><span>◇</span> How it works</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-pulse"><i></i> SYNTHETIC DEMO</div>
+        <p>Student hackathon prototype. No real requests or dispatches.</p>
+      </div>
+    </aside>
+
+    <main id="overview">
+      <header class="topbar"><div><span class="breadcrumb">OPERATIONS</span><span class="crumb-slash">/</span><span>Incident dashboard</span></div><div class="topbar-right"><span class="live-dot"></span> Demo environment <span class="avatar">RF</span></div></header>
+      <div class="content">
+        <section class="hero">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> RESPONSE INTELLIGENCE / 2026</div><h1>Make every response<br><span>count.</span></h1><p>From fragmented requests to an explainable relief plan. Triage, verify and allocate scarce teams with a human in control.</p><div class="hero-actions"><a class="primary-button" href="#dispatch">View dispatch plan <span>↗</span></a><a class="text-button" href="#method">See the method →</a></div></div>
+          <div class="hero-graphic" aria-hidden="true"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="ring ring-three"></div><div class="crosshair">✳</div><div class="signal signal-a"></div><div class="signal signal-b"></div><div class="signal signal-c"></div><div class="graphic-label">PLAN / 001 <span>● LIVE SIMULATION</span></div></div>
+        </section>
+
+        <section class="metric-grid" aria-label="Summary metrics">
+          <div class="metric-card"><div class="metric-label">INCOMING REPORTS <span>↗</span></div><div class="metric-value" id="metric-reports">–</div><div class="metric-sub">Synthetic requests loaded</div></div>
+          <div class="metric-card"><div class="metric-label">HIGH PRIORITY REACHED <span>↗</span></div><div class="metric-value" id="metric-priority">–</div><div class="metric-sub" id="metric-priority-sub">Per dispatch cycle</div></div>
+          <div class="metric-card"><div class="metric-label">NEEDS HUMAN REVIEW <span>◇</span></div><div class="metric-value" id="metric-review">–</div><div class="metric-sub">Uncertain or medical reports</div></div>
+          <div class="metric-card"><div class="metric-label">POSSIBLE DUPLICATES <span>≋</span></div><div class="metric-value" id="metric-duplicates">–</div><div class="metric-sub">Kept visible for verification</div></div>
+        </section>
+
+        <div class="section-heading" id="dispatch"><div><div class="eyebrow dark">01 / DECISION SUPPORT</div><h2>Dispatch plan</h2><p>One assignment per team in this planning cycle. Review before taking action.</p></div><span class="section-tag">LIVE RECOMPUTATION</span></div>
+        <div class="planning-grid">
+          <section class="panel plan-panel"><div class="panel-top"><h3>Recommended allocation</h3><span class="pill">MODEL + OPTIMIZATION</span></div><div id="assignments"></div><div class="review-note"><span>⌁</span><div><strong>Human approval required</strong><br>Recommendations are decision support, never automatic dispatch.</div></div></section>
+          <section class="panel compare-panel"><div class="panel-top"><h3>Why this plan?</h3><span class="tiny-icon">↗</span></div><p class="panel-intro">Compare against first-come-first-served with the same teams, capacities and road closures.</p><div class="compare-chart" id="comparison"></div><div class="compare-caption">A local simulation on synthetic reports. These figures are not field performance claims.</div><div class="divider"></div><h4>Road conditions</h4><div id="roads"></div><div class="road-add"><select id="road-select" aria-label="Open road to close"></select><button id="close-road" type="button">Close road</button></div></section>
+        </div>
+
+        <div class="section-heading waiting-heading" id="waiting"><div><div class="eyebrow dark">02 / RESPONSE CONTINUITY</div><h2>While help arrives</h2><p>A fictional fire call links the caller's next safe steps to the operations desk as conditions change.</p></div><span class="section-tag">GUIDANCE + LIVE UPDATE</span></div>
+        <div class="waiting-warning"><strong>Simulation only.</strong> This page cannot call emergency services or confirm a rescue. In a real emergency, call your local emergency number now and follow the dispatcher and responders.</div>
+        <div class="waiting-grid">
+          <section class="panel caller-panel" aria-label="Caller guidance">
+            <div class="panel-top"><h3>Person A · caller view</h3><span class="pill">SOURCE-BACKED STEPS</span></div>
+            <div class="incident-meta"><span id="incident-id">F01</span><span id="incident-location"></span><span id="incident-priority" class="priority-pill"></span></div>
+            <h4 id="incident-headline"></h4><p class="incident-description" id="incident-description"></p>
+            <ol class="safety-steps" id="safety-steps"></ol>
+            <div class="update-box"><div class="update-title">What changed while waiting? <span>Tap one example</span></div><div class="quick-updates" id="quick-updates"></div><label for="incident-keywords">Or type a few words (optional)</label><div class="keyword-row"><input id="incident-keywords" maxlength="160" placeholder="e.g. electrical sparks / nổ điện"><button id="find-keyword" type="button">Find hint</button></div><div class="keyword-result" id="keyword-result" role="status"></div><p>Keywords only suggest a button. Nothing is sent until you confirm. This simulation does not notify an emergency service.</p></div>
+          </section>
+          <section class="panel operator-panel" aria-label="Operations updates">
+            <div class="panel-top"><h3>Operations desk</h3><span class="tiny-icon">◎</span></div>
+            <div id="operator-alert" class="operator-alert"></div>
+            <div class="handoff-list"><div><span>AGENCY</span><strong id="incident-agency"></strong></div><div><span>CALLER</span><strong id="incident-caller"></strong></div><div><span>LAST REPORTED STATUS</span><strong id="incident-status"></strong></div></div>
+            <h4>Event history</h4><ol class="event-list" id="incident-events"></ol>
+            <div class="operator-actions"><button id="ack-incident" type="button">Acknowledge update</button><button id="reset-incident" type="button">Reset scenario</button></div>
+            <p class="operator-footnote">A new hazard is flagged for human reassessment. This demo does not automatically deploy fire crews or claim a live ETA.</p><p class="network-note"><strong>No Wi-Fi or mobile data?</strong> A future voice-call bridge could receive updates when cellular voice service works. With no cellular signal, a call cannot reach the service; this web demo cannot send updates offline.</p>
+          </section>
+        </div>
+
+        <div class="section-heading reports-heading" id="reports"><div><div class="eyebrow dark">03 / SIGNAL INTAKE</div><h2>Incoming reports</h2><p>The text model predicts a need category; uncertain cases remain visible for review.</p></div><button class="outline-button" id="open-form">+ Add test report</button></div>
+        <section class="panel report-panel"><div class="table-head"><span>REPORT / REQUEST</span><span>SECTOR</span><span>NEED</span><span>STATUS</span></div><div id="report-list"></div></section>
+
+        <section class="method" id="method"><div><div class="eyebrow dark">04 / SYSTEM DESIGN</div><h2>Transparent by design.</h2><p>Each recommendation can be traced back to its input report, classification and route constraints.</p></div><div class="method-steps"><div><span>01</span><h3>Understand</h3><p>Character n-gram TF-IDF and logistic regression classify report text into five relief needs.</p></div><div><span>02</span><h3>Verify</h3><p>Similarity flags likely duplicates. Low confidence and medical reports go to manual review.</p></div><div><span>03</span><h3>Continue</h3><p>Dispatch planning and source-backed waiting steps stay linked to caller updates.</p></div></div></section>
+        <footer>Little Boy'z ReliefFlow · Student prototype · All data on this page is fictional and used only for demonstration.</footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="report-dialog"><form id="report-form"><button class="dialog-close" type="button" id="close-form" aria-label="Close">×</button><div class="eyebrow dark">NEW TEST INPUT</div><h2>Add a report</h2><p>This stays in the in-memory demo. Do not enter a real emergency request.</p><label for="report-text">What happened?</label><textarea id="report-text" minlength="12" maxlength="500" required placeholder="e.g. Three families are trapped near the river and need evacuation now"></textarea><div class="form-row"><div><label for="report-sector">Sector</label><select id="report-sector" required></select></div><div><label for="report-people">People affected</label><input id="report-people" type="number" min="1" max="100" value="3" required></div></div><p class="form-error" id="form-error" role="alert"></p><button class="primary-button form-submit" type="submit">Analyze report <span>↗</span></button></form></dialog>
+  <dialog id="review-dialog"><form id="review-form"><button class="dialog-close" type="button" id="close-review" aria-label="Close">×</button><div class="eyebrow dark">HUMAN VERIFICATION</div><h2>Review report <span id="review-id"></span></h2><p id="review-text"></p><label for="review-category">Confirmed need category</label><select id="review-category" required><option value="medical">Medical</option><option value="evacuation">Evacuation</option><option value="water">Clean water</option><option value="food">Food</option><option value="shelter">Shelter</option></select><label class="unique-option" id="unique-option"><input type="checkbox" id="review-unique"> I verified this is separate from <strong id="duplicate-id"></strong></label><p class="form-error" id="review-error" role="alert"></p><button class="primary-button form-submit" type="submit">Save human review <span>↗</span></button></form></dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>
